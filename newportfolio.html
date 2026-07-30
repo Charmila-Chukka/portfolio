@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>My Portfloio</title>
+	<style type="text/css">
+		*{
+			margin: 10px;
+			padding: 1px;
+			box-sizing: border-box;
+			font-family: cursive;
+			scroll-behavior: smooth;
+		}
+		body{
+			background:lightgoldenrodyellow;
+			color: black;
+		}
+		nav {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			padding: 10px 10%;
+			background: white;
+			backdrop-filter: blur(12px);
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			z-index: 100;
+		}
+		.logo {
+			font-size: 32px;
+			color: blueviolet;
+			font-weight: bold;
+		}
+		nav, ul {
+			display: flex;
+			list-style: none;
+		}
+		nav, ul, li{
+			margin-left: 25px;
+		}
+		nav, ul, li, a {
+			text-decoration: none;
+			color: darkcyan;
+			font-size: 17px;
+			transition: 3s;
+		}
+		nav, ul, li, a:hover {
+			color: blueviolet;
+		}
+		section{
+			padding: 110px 10%;
+		}
+		.title{
+			text-align: center;
+			font-size: 40px;
+			color: black;
+			margin-bottom: 50px;
+		}
+		.home{
+			min-height:100vh;
+			display:flex;
+			justify-content:space-between;
+			align-items:center;
+			flex-wrap:wrap;
+		}
+		.home-content{
+			max-width:600px;
+		}
+		.home-content h3{
+			font-size:28px;
+		}
+		.home-content h1{
+			font-size:60px;
+			color:darkcyan;
+            margin:15px 0;
+        }
+        .home-content h2{
+            font-size:32px;
+            color: blueviolet;
+        }
+        .home-content p{
+         margin:25px 0;
+         line-height:1.8;
+         color: black;
+     }
+     .home-image img{
+     	width:350px;
+        height:350px;
+        border-radius:50%;
+        object-fit:cover;
+        border:5px solid white;
+        box-shadow:0 0 25px white;
+    }
+    .btn{
+    	display: inline-block;
+	    padding: 12px 35px;
+	    background: whitesmoke;
+	    color: black;
+	    border-radius: 30px;
+	    text-decoration: none;
+	    transition: .4s;
+	    font-weight: 600;
+	}
+    .btn:hover{
+    	background: lightcoral;
+	    transform: translateY(-5px);
+	}
+    .about-container{
+    	display:flex;
+    	justify-content:center;
+    }
+    .about-text{
+    	max-width:850px;
+    	text-align:center;
+    	line-height:1.8;
+    	color: black;
+    	font-size:18px;
+    }
+    .cards{
+    	display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+        gap:30px;
+    }
+    .card{
+    	background: rgba(255, 255, 255, .08);
+	    border-radius: 20px;
+	    padding: 25px;
+	    border: 1px solid rgba(255, 255, 255, .15);
+	    transition: 4s;
+	    box-shadow: 0 5px 20px rgba(0, 0, 0, .4);
+	}
+	.card:hover{
+		transform: translateY(-10px);
+	}
+	.card img{
+		width: 100%;
+	    height: 200px;
+	    border-radius: 15px;
+	    object-fit: cover;
+	    margin-bottom: 20px;
+	}
+	.card h2{
+		color: purple;
+		margin-bottom: 15px;
+		font-size: 24px;
+	}
+	.card p{
+		line-height: 1.7;
+		color: revert;
+	}
+	.internship-container{
+		max-width:850px;
+		margin:auto;
+        background:rgba(255,255,255,.08);
+        padding:30px;
+        border-radius:20px;
+        border:1px solid rgba(255,255,255,.15);
+    }
+    .internship-container h2{
+    	color: purple;
+        margin-bottom:20px;
+    }
+    .internship-container p{
+    	color: black;
+        line-height:1.8;
+    }
+    .skills-container{
+    	display:flex;
+    	flex-wrap:wrap;
+    	justify-content:center;
+    	gap:20px;
+    }
+    .skill{
+    	padding:15px 35px;
+    	background: white;
+    	border-radius:30px;
+    	font-weight:bold;
+    	transition:.4s;
+    }
+    .skill:hover{
+    	background: cadetblue;
+        transform:scale(1.1);
+    }
+    form{
+    	max-width:700px;
+    	margin:auto;
+    }
+    form input,
+    form textarea{
+    	width:100%;
+    	padding:15px;
+    	margin:15px 0;
+    	border:none;
+    	outline:none;
+    	border-radius:10px;
+    	background:white;
+    	color:black;
+    	font-size:16px;
+    }
+    textarea{
+    	resize:none;
+    }
+    input[type="submit"]{
+    	cursor:pointer;
+    }
+    footer{
+    	background:white;
+    	text-align:center;
+    	padding:35px;
+    }
+    footer h2{
+    	color: black;
+    	margin-bottom:10px;
+    }
+    footer p{
+    	color: black;
+        margin:8px;
+    }
+    @media(max-width:900px){
+    	nav{
+    		flex-direction:column;
+            padding:15px;
+        }
+        nav ul{
+        	flex-wrap:wrap;
+            justify-content:center;
+            margin-top:15px;
+        }
+        nav ul li{
+        	margin:10px;
+        }
+        .home{
+        	text-align:center;
+        	justify-content:center;
+        }
+        .home-content h1{
+        	font-size:45px;
+        }
+        .home-content h2{
+        	font-size:25px;
+        }
+        .home-image{
+        	margin-top:40px;
+        }
+        .home-image img{
+        	width:280px;
+        	height:280px;
+        }
+        .title{
+        	font-size:34px;
+        }
+        .card{
+        	padding:10px;
+        }
+    }
+	</style>
+</head>
+<body>
+	<nav>
+		<div class="logo">Charmila</div>
+		<ul>
+			<li><a href="#home">Home</a></li>
+			<li><a href="#about">About</a></li>
+			<li><a href="#education">Education</a></li>
+			<li><a href="#internship">Internship</a></li>
+			<li><a href="#projects">Projects</a></li>
+			<li><a href="#certifications">Certifications</a></li>
+			<li><a href="#skills">SKILLS</a></li>
+			<li><a href="#contact">Contact</a></li>
+		</ul>
+	</nav>
+	<section id = "home" class="home">
+		<div class="home-content">
+			<h3>Hello, I'm</h3>
+			<h1>CHUKKA CHARMILA</h1>
+			<h2>Python Full Stack Developer</h2>
+			<p>Passionate Computer Science graduate with strong knowledge of HTML, CSS, Python, JavaScript, SQL, MySQL, Bootstrap5, React.js and Web Development.</p>
+			<a href="https://drive.google.com/file/d/1Yl32b-M9f4E00jwegIAkLDJeGecxaUQO/view?usp=sharing"
+			target="_blank"
+			class="btn">Download Resume</a>
+		</div>
+		<div class="home-image">
+			<img src="images/mypicture.png" alt="Profile">
+		</div>
+	</section>
+	<section id="about">
+		<h1 class="title"> About Me</h1>
+		<div class="about-container">
+			<div class="about-text">
+				<p>Hello! I'm Chukka Charmila, a passionate and dedicated Computer Science and Engineering graduate with a strong interest in Front-End Development and Full-Stack Web Development. I enjoy building responsive, user-friendly, and visually appealing websites using HTML, CSS, JavaScript, React.js, Python, Bootstrap5, MySQL/SQL and AWS.<br>
+				Throughout my academic journey, I have worked on several projects that strengthened my problem-solving, programming, and web development skills. I have also earned certifications in AWS Cloud, Salesforce AI, and Automation Anywhere RPA, which have expanded my knowledge of cloud computing, artificial intelligence, and automation technologies.<br>I am a quick learner, a collaborative team player, and always eager to explore new technologies. My goal is to contribute to innovative software solutions while continuously improving my technical and professional skills. I am currently seeking opportunities where I can apply my knowledge, gain practical experience, and grow as a software developer.</p>
+			</div>
+		</div>
+	</section>
+	<section id="education">
+		<h1 class="title">Education</h1>
+		<div class="cards">
+			<div class="card">
+				<h2>B.Tech <p>in Computer Science and Engineering</p></h2>
+				<p>KL UNIVERSITY</p>
+				<p>CGPA: 9.04</p>
+			</div>
+			<div class="card">
+				<h2>DIPLOMA <p>in Computer Science and Engineering</p></h2>
+				<p>St. Mary's Women's Engineering College</p>
+				<p>Percentage: 83%</p>
+			</div>
+			<div class="card">
+				<h2>SSC 10th</h2>
+				<p>Sri Saradanikethan Oriented High School</p>
+				<p>CGPA: 8.8</p>
+			</div>
+		</div>
+	</section>
+	<section id="internship">
+		<h1 class="title">INTERNSHIP</h1>
+		<div class="internship-container">
+		<h2>Cloud Virtual Internship</h2>
+		<p>This is a cloud virutal internship through AWS Academy. This internship is gave me on a hands on experience in AWS services, Instances, serverless bulding applications.</p>
+		<a href="https://drive.google.com/file/d/1ysdINEMF8HDEdx0uborXiTPMwh_p76KZ/view?usp=sharing" class="btn">View Certificate</a>
+	</div>
+	</section>
+	<section id="projects">
+		<h1 class="title">PROJECTS</h1>
+		<div class="cards">
+			<div class="card">
+				<img src="images/service.jpg">
+			<h2>SERVICE MANAGEMENT SYSTEM</h2>
+			<p>Created a responsive web application to track service requests, streamline workflows, and accelerate issue resolution.<br> Developed server-side processing in Python and MySQL-backed features to manage user input and service requests.<br> HTML|CSS|JAVASCRIPT|PYTHON|MySQL</p>
+			</div>
+			<div class="card">
+				<img src="images/job.jpg">
+				<h2>ONLINE JOB PORTAL</h2>
+				<p>Built a full-stack recruitment platform that enabled candidates to search and apply for jobs and recruiters to post openings.<br>Implemented role-based access, secure authentication, and application tracking dashboards.<br> React.js|MongoDB</p>
+			</div>
+			<div class="card">
+				<img src="images/donation.jpg">
+				<h2>Donation Management System</h2>
+				<p>Developed a web platform that connected donors with NGOs and individuals seeking clothing, food, and financial assistance.<br>Engineered back-end logic and RESTful workflows for user registration, donor authentication, and real-time donation requests.<br>Java, Spring Boot, Hibernate,MySQL</p>
+			</div>
+		</div>
+	</section>
+	<section id="certifications">
+		<h1 class="title">Certifications</h1>
+		<div class="cards">
+			<div class="card">
+				<h2>AWS Certified Cloud Practitioner</h2>
+				<p>It is an entry-level certification from Amazon Web Services (AWS) designed for individuals who want to understand the basics of cloud computing and AWS services.<br>Covers key concepts like AWS Cloud fundamentals, billing and pricing, security, architecture principles, and global infrastructure.</p>
+				<a href="https://drive.google.com/file/d/1G8BQvlg4gdHkG794DfYgjT281THShfSl/view?usp=drive_link" class="btn">View Certificate</a>
+			</div>
+			<div class="card">
+				<h2>PMKVY (Pradhan Mantri Kaushal Vikas Yojana)</h2>
+				<p> Government Skill Development Program: PMKVY is a flagship initiative by the Government of India under the Ministry of Skill Development and Entrepreneurship (MSDE) that provides free skill training to youth across various sectors.<br>Employment and Recognition: The certification is nationally recognized and helps candidates improve their job opportunities, career growth, and entrepreneurship prospects in both public and private sectors.<br> Provides job-oriented skills aligned with industry standards through practical training and assessment.</p>
+			</div>
+			<div class="card">
+				<h2>Salesforce Certified AI Associate</h2>
+				<p>This certification: validates foundational skills in how AI is applied within the Salesforce CRM context including responsible and ethical handling of data, as well as awareness of AI use-cases in customer relationship management.<br>  Designed for Beginners and Intermediate Professionals: It is aimed at individuals who may have little to moderate exposure to AI — making it accessible as a stepping stone into the broader world of Salesforce AI capabilities</p>
+			</div>
+			<div class="card">
+				<h2>Automation Anywhere Certified Essentials RPA Professional</h2>
+				<p> Foundation in Robotic Process Automation (RPA): This certification provides a solid understanding of Automation Anywhere tools, teaching how to build, manage, and deploy bots to automate repetitive business tasks.<br> Career Advantage in Automation Technology: It validates essential RPA skills, helping learners start a career as an RPA Developer, Automation Analyst, or Process Designer, and is recognized by organizations adopting intelligent automation solutions.</p>
+			</div>
+			<div class="card">
+				<h2>Java Full Stack Development– TalentNext (WTN)</h2>
+				<p>Acquired strong knowledge of Core Java, object-oriented programming concepts, and exception handling.<br>Worked on hands-on assignments and mini-projects following industry-standard coding practices.</p>
+				<a href="https://drive.google.com/file/d/1h8NjzosY6jikGdm2Taq5WzBT4JOZkGXP/view?usp=drive_link" class="btn">View Certificate</a>
+			</div>
+		</div>
+	</section>
+	<section id="skills">
+		<h1 class="title">Skills</h1>
+		<div class="skills-container">
+			<div class="skill">HTML</div>
+			<div class="skill">CSS</div>
+			<div class="skill">JavaScript</div>
+			<div class="skill">React.JS</div>
+			<div class="skill">Bootstrap5</div>
+			<div class="skill">Python</div>
+			<div class="skill">SQL</div>
+			<div class="skill">MySQL</div>
+			<div class="skill">AWS</div>
+		</div>
+	</section>
+	<section id="contact">
+		<h1 class="title">Contact Me</h1>
+		<form>
+			<input type="text" placeholder="Your Name">
+			<input type="email" placeholder="Your Email">
+			<input type="text" placeholder="subject">
+			<textarea rows="6" placeholder="Your Message"></textarea>
+			<input type="submit" value="Send Message" class="btn">
+		</form>
+	</section>
+	<footer>
+		<h2>CHUKKA CHARMILA</h2>
+		<p>Python Full Stack Developer</p>
+		<p>Email : chukkacharmila@gmail.com</p>
+	</footer>
+
+</body>
+</html>
